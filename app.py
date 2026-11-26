@@ -43,7 +43,7 @@ def inicio():
         elif idioma not in IDIOMAS:
             erro = 'Escolha um dos idiomas da lista.'
         elif not chave:
-            erro = 'Falta configurar a conexão com o Azure. Veja o arquivo LEIA-ME.'
+            erro = 'Falta configurar a conexão com o Azure. Veja o arquivo README.md.'
         else:
             cabecalhos = {'Ocp-Apim-Subscription-Key': chave}
             if regiao:
