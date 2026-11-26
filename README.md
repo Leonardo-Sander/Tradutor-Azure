@@ -51,10 +51,6 @@ Acesse **http://127.0.0.1:5000**. O arquivo `.env` é ignorado pelo Git; publiqu
 | `static/style.css` | Estilos da interface |
 | `.env.example` | Modelo das variáveis de ambiente necessárias |
 
-## Equipe
-
-Leonardo Amato Sander Silva · Valentino Amato Sander Silva · João Francisco Polezi · Jaime Brambila
-
 ## Referência
 
 [Documentação da API do Azure Translator](https://learn.microsoft.com/pt-br/azure/ai-services/translator/text-translation/how-to/use-rest-api)
