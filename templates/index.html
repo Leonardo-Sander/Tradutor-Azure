@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tradutor de textos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <header>
+            <p class="servico">Tradução com Azure</p>
+            <h1>Tradutor de textos</h1>
+            <p class="introducao">Escreva seu texto, escolha um idioma e clique em Traduzir.</p>
+        </header>
+
+        <form method="post" action="/">
+            <label for="texto">Texto para traduzir</label>
+            <textarea
+                id="texto"
+                name="texto"
+                rows="5"
+                maxlength="2000"
+                required
+                aria-describedby="dica"
+                placeholder="Exemplo: Bom dia! Como você está?">{{ texto }}</textarea>
+            <small id="dica">Até 2.000 caracteres. O idioma original é identificado automaticamente.</small>
+
+            <label for="idioma">Traduzir para</label>
+            <select id="idioma" name="idioma">
+                <!-- As opções vêm da lista de idiomas do app.py. -->
+                {% for codigo, nome in idiomas.items() %}
+                <option value="{{ codigo }}" {% if codigo == idioma %}selected{% endif %}>{{ nome }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Traduzir</button>
+        </form>
+
+        {% if erro %}
+        <p class="erro" role="alert">{{ erro }}</p>
+        {% endif %}
+
+        <!-- O resultado aparece depois que o Azure responde. -->
+        {% if traducao %}
+        <section class="traducao" aria-labelledby="titulo-traducao">
+            <h2 id="titulo-traducao">Tradução em {{ idiomas[idioma] }}</h2>
+            <p class="resultado" lang="{{ idioma }}">{{ traducao }}</p>
+        </section>
+        {% endif %}
+
+        <footer>Trabalho de Computação em Nuvem</footer>
+    </main>
+</body>
+</html>
